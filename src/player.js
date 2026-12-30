@@ -304,7 +304,7 @@ function initTracks(){
  e.audios.forEach((a,i)=>option(sel,a.label+(a.ok?'':'（暂不支持）'),i,!a.ok));
  option(sel,'关闭声音',-1);
  sel.value=String(e.selected);
- $('soundHint').textContent=e.audios.length&&!e.audio?'原片的音轨暂不支持，当前仅播放画面。':'音轨仅在本机处理。快慢放会改变音调。';
+ $('soundHint').textContent=e.audios.length&&!e.audio?'原片的音轨暂不支持，当前仅播放画面。':'音轨仅在本机处理。倍速播放时保留原音高。';
  if(e.audios.length&&!e.audio)toast('未找到可用的音轨，当前仅播放画面。',true);
  const cc=$('subs');cc.replaceChildren();option(cc,'关闭字幕','off');
  e.file.text.tracks.forEach((t,i)=>option(cc,(t.title||languageLabel(t.lang)||'轨道 '+(i+1))+' · 内封','m'+i));
@@ -369,7 +369,7 @@ async function openSource(item,start={}){
    waiting=embedded;
    player.begin(at,embedded?false:desired);
    if(at)toast('从 '+clock(at)+' 继续播放');
-   if(player.audio?.codec==='eac3'||player.audio?.codec==='ac3')$('soundHint').textContent='此音轨在本机用内置解码器处理。快慢放会改变音调。';
+   if(player.audio?.codec==='eac3'||player.audio?.codec==='ac3')$('soundHint').textContent='此音轨在本机用内置解码器处理。倍速播放时保留原音高。';
    stats();
  }catch(e){if(index===serial)fail(e)}
 }

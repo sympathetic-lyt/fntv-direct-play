@@ -15,7 +15,7 @@ async function measureBuild(build,n){
  try{
  const {context,id}=run;
  const root=await context.browser().newBrowserCDPSession();
- const version=JSON.parse(fs.readFileSync(resolve(build,'manifest.json'),'utf8')).version_name;
+ const version=JSON.parse(fs.readFileSync(resolve(build,'manifest.json'),'utf8')).version;
  assert(/^[\w.-]+$/.test(version));
  if(!data.has(version))data.set(version,[]);
  const results=data.get(version);

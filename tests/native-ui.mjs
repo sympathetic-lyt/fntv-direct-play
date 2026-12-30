@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readMeter} from './meter.mjs';
 
 // The fixture only implements the small public contract the adapter consumes.
 // The actual site application, media names, account state and CSS stay out of
@@ -100,6 +101,11 @@ export async function checkNative(page,frame,shot){
  await toggle.click();await wait(()=>!fixture.paused&&fixture.currentTime>2.95);
  await page.waitForFunction(initial=>document.querySelector('[data-fn-details]').shadowRoot.querySelector('[data-buffer-time]').textContent!==initial,initial);
  await checkTime();
+ const before=await page.evaluate(()=>{fixture.playbackRate=1.5;return fixture.currentTime});
+ await page.waitForFunction(at=>fixture.playbackRate===1.5&&fixture.currentTime>at+1.1,before,{timeout:5500});
+ const tone=await frame.evaluate(readMeter);
+ assert(Math.abs(tone.peak-440)<2&&tone.minRms>.002,'Native speed control changed the 4K track pitch');
+ console.log('Native 4K at 1.5x',tone);
  await toggle.click();await wait(()=>fixture.paused);
  await page.evaluate(()=>{
    const slider=document.getElementById('progress');slider.value='4';slider.dispatchEvent(new Event('change'));

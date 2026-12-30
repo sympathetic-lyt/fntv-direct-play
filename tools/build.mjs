@@ -7,7 +7,7 @@ import {icon} from './icon.mjs';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const out=resolve('dist');
 fs.mkdirSync(join(out,'licenses'),{recursive:true});
-const {version:ver,extensionVersion}=JSON.parse(fs.readFileSync('package.json','utf8'));
+const {version:ver,extensionVersion,versionName=ver}=JSON.parse(fs.readFileSync('package.json','utf8'));
 if(!/^\d+(?:\.\d+){1,3}$/.test(extensionVersion))throw Error('Set a numeric extensionVersion.');
 const copy=(from,to=from)=>fs.copyFileSync(from,join(out,to));
 const write=(file,body)=>fs.writeFileSync(join(out,file),body);
@@ -37,7 +37,7 @@ for(const size of [16,32,48,128]){
 }
 const patterns=['http://*/*','https://*/*'];
 const manifest={
- manifest_version:3,name:'飞牛 · 本机直放',version:extensionVersion,version_name:ver,
+ manifest_version:3,name:'飞牛 · 本机直放',version:extensionVersion,version_name:versionName,
  minimum_chrome_version:'130',
  description:'在飞牛影视的清晰度菜单切换本机直放与飞牛播放。按实际片源读取原片，用浏览器解码视频及 AC3 / EAC3 音轨。非官方扩展。',
  icons,action:{default_title:'飞牛 · 本机直放',default_icon:icons,default_popup:'popup.html'},

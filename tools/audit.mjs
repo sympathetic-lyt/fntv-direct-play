@@ -64,7 +64,7 @@ export function audit(){
   const manifest=JSON.parse(runtime.get('manifest.json'));
   assert.equal(pkg.license,'MIT');assert.equal(lock.version,pkg.version);
   assert.equal(manifest.version,pkg.extensionVersion);
-  assert.equal(manifest.version_name,pkg.version);
+  assert.equal(manifest.version_name,pkg.versionName??pkg.version);
   assert(!manifest.host_permissions&&!manifest.content_scripts);
   assert.deepEqual(manifest.permissions,['activeTab','scripting','storage']);
   assert.deepEqual(manifest.optional_host_permissions,['http://*/*','https://*/*']);

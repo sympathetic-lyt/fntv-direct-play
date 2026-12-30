@@ -10,7 +10,7 @@ Copyright Vanilagy and contributors. Both packages use MPL 2.0. They are bundled
 
 This software uses libraries from [FFmpeg](https://ffmpeg.org/) under the GNU Lesser General Public License, version 2.1 or later. Copyright the FFmpeg developers. See licenses/FFmpeg-LGPL-2.1.txt and licenses/FFmpeg-LICENSE.md in the extension. The audio worker uses libavcodec and libavutil compiled to WebAssembly by @mediabunny/ac3, including that project's audio frame queue configuration fix. No other FFmpeg changes were made here.
 
-The same release provides fntv-direct-play-third-party-sources-v1.0.0-beta.5.zip with the [FFmpeg source snapshot](https://github.com/FFmpeg/FFmpeg/tree/60a2818f76dcd1fee3155b1791304af104a0fc1b), patch, bridge, worker source and rebuild instructions. Download this archive alongside the extension and the project's source archive. If you redistribute the extension, provide equivalent access to these materials from the same location and retain all license texts.
+The same release provides fntv-direct-play-third-party-sources-v1.1.0.zip with the [FFmpeg source snapshot](https://github.com/FFmpeg/FFmpeg/tree/60a2818f76dcd1fee3155b1791304af104a0fc1b), patch, bridge, worker source and rebuild instructions. Download this archive alongside the extension and the project's source archive. If you redistribute the extension, provide equivalent access to these materials from the same location and retain all license texts.
 
 You may modify and rebuild these components for your own use, including reverse engineering to debug such changes. Follow licenses/AC3-BUILD.md and the supplied rebuild instructions. Replace ac3.worker.js with the rebuilt worker and reload the unpacked extension. No signing key is needed.
 

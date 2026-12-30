@@ -4,6 +4,7 @@ import { clamp,delay } from './common.js';
 import { RpuReader } from './vision.js';
 import { languageLabel } from './tracks.js';
 import { PacketWindow,PlaybackSink } from './buffer.js';
+import { Tempo } from './tempo.js';
 
 globalThis[Symbol.for('@mediabunny/ac3:workerUrl')]=chrome.runtime.getURL('ac3.worker.js');
 registerAc3Decoder();
@@ -126,6 +127,7 @@ export class DirectEngine{
    s.status=status;this.notify('state',status);
  }
  stopNodes(s){
+   s.tempo?.stop();s.tempo=null;
    for(const item of s.audio){
      if(item.node){try{item.node.stop();item.node.disconnect()}catch{}item.node=null}
    }
@@ -249,14 +251,21 @@ export class DirectEngine{
      const item=s.audio.shift();if(item.node)item.node.disconnect();
    }
    s.audioReady?.();
+   if(this.rate!==1){
+     if(s.audio.length){
+       s.tempo??=new Tempo(s.audio[0].buffer,this.rate);
+       s.tempo.schedule(this.ctx,this.gain,s,this.duration,now);
+     }
+     return;
+   }
    for(const item of s.audio){
      if(item.node||item.end<=s.pos)continue;
-     const when=s.clock+(item.time-s.base)/this.rate;
+     const when=s.clock+(item.time-s.base);
      if(when>now+0.7)break;
-     const offset=Math.max(0,(now-when)*this.rate);
+     const offset=Math.max(0,now-when);
      if(offset>=item.buffer.duration)continue;
      const node=this.ctx.createBufferSource();item.node=node;
-     node.buffer=item.buffer;node.playbackRate.value=this.rate;
+     node.buffer=item.buffer;
      node.connect(this.gain);
      node.start(Math.max(now,when),offset);
    }

@@ -1,7 +1,8 @@
 {
   "name": "fntv-direct-play",
-  "version": "1.0.0-beta.5",
-  "extensionVersion": "0.9.5",
+  "version": "1.1.0",
+  "extensionVersion": "1.1.0",
+  "versionName": "V1.1 正式版",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +11,7 @@
     "fixtures": "node tools/fixtures.mjs",
     "test:center": "node tests/centering.mjs",
     "test:browser": "node tests/browser.mjs",
+    "test:tempo": "node tests/tempo.mjs",
     "test:perf": "node tests/perf.mjs",
     "test:hdr": "node tests/hdr.mjs",
     "test:display": "node tests/display.mjs",

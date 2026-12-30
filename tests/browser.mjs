@@ -1,4 +1,5 @@
 import {setupNative,checkNative} from './native-ui.mjs';
+import {installMeter} from './meter.mjs';
 import {nativeMenu,localChoices} from './modes.mjs';
 import {startupChecks} from './startup.mjs';
 import assert from 'node:assert/strict';
@@ -127,6 +128,7 @@ try{
   });
   await resetTab.close();
   const page=await context.newPage();let f=null;
+  if(n==='native-ui')await page.addInitScript(installMeter);
   const decoders=new Set();
   page.setDefaultTimeout(5000);
   page.on('pageerror',e=>{console.log('PAGEERROR',clean(e.stack));errors.push(e.name)});

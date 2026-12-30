@@ -7,13 +7,13 @@ export const sourceFiles=[
     action.js adapter.js background.js buffer.js chooser.js common.js content.js details.js engine.js
     frame.js handoff.js hdr.js input.js localmenu.js matroska.js native-tracks.js native.js origin.js
     picture.js player.css player.html player.js popup.css popup.html popup.js qualities.js
-    render.js site.js track-selection.js tracks.js transport.js vision.js widgets.js
+    render.js site.js tempo.js track-selection.js tracks.js transport.js vision.js widgets.js
   `),
   ...inDir('tests',`
     binding.mjs browser.mjs buffer.test.mjs centering.mjs display.mjs harness.mjs hdr.mjs hdr.test.mjs input.test.mjs live.mjs modes.mjs
     native-fixture.mjs native-ui.mjs origin.test.mjs perf.mjs pixels.mjs platform.mjs probe.mjs
     quality.test.mjs reader.test.mjs release.mjs shimmer.mjs site.mjs startup.mjs
-    track-ui.mjs tracks.test.mjs background.test.mjs package.test.mjs
+    meter.mjs tempo.mjs tempo.test.mjs track-ui.mjs tracks.test.mjs background.test.mjs package.test.mjs
   `),
   ...inDir('tools',`
     audit.mjs build.mjs files.mjs fixtures.mjs icon.mjs package.mjs rebuild-audio.sh
