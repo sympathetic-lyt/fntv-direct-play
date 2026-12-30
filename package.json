@@ -1,0 +1,36 @@
+{
+  "name": "fntv-direct-play",
+  "version": "1.0.0-beta.5",
+  "extensionVersion": "0.9.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "fixtures": "node tools/fixtures.mjs",
+    "test:center": "node tests/centering.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:perf": "node tests/perf.mjs",
+    "test:hdr": "node tests/hdr.mjs",
+    "test:display": "node tests/display.mjs",
+    "test:release": "node tests/release.mjs",
+    "test:sites": "node tests/binding.mjs",
+    "package": "node tools/package.mjs",
+    "audit:local": "node tools/audit.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.8",
+    "@mediabunny/ac3": "1.66.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.62.1"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0"
+  }
+}
