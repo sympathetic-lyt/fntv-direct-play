@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本机直放 · 飞牛影视</title>
+<link rel="icon" href="icon48.png"><link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div id="stage">
+ <video id="hdr" hidden muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+ <canvas id="image" width="2" height="2"></canvas><canvas id="dovi" width="2" height="2" hidden></canvas>
+ <div id="sub" dir="auto"></div>
+ <div id="shade"></div>
+ <header class="hud">
+  <button id="back" title="退出直放（Esc）" aria-label="退出直放" data-icon="back"></button>
+  <div class="heading"><h1 id="title">本机直放</h1><div class="summary"><i></i><span id="brief">连接播放器</span></div></div>
+  <button id="info" title="播放信息（I）" aria-label="播放信息" data-icon="info"></button>
+ </header>
+ <div id="handoff" role="status" hidden><span><b>正在切回飞牛播放，等待 NAS 准备视频…</b></span></div>
+ <section id="start" hidden>
+  <img src="icon128.png" width="66" height="66" alt="">
+  <h2>在浏览器里试播原片</h2>
+  <p>选择本机或共享文件夹中的 MKV、MP4 视频。<br>文件只在这台电脑上读取。</p>
+  <button class="primary" id="pick">选择视频文件</button>
+  <select id="siteList" aria-label="选择已绑定站点" dir="ltr" hidden></select>
+  <button class="ghost" id="site" hidden>打开飞牛影视 ↗</button>
+ </section>
+ <section id="status" aria-live="polite">
+  <div id="spin"></div>
+  <h2 id="statusText">正在读取原片</h2><p id="explain"></p>
+  <button class="primary" id="action" hidden>开始播放</button>
+  <button class="ghost" id="cancel" hidden>切回飞牛播放</button>
+ </section>
+ <button id="largePlay" class="hud" aria-label="继续播放" data-icon="play" hidden></button>
+ <div id="toast" role="status" hidden></div>
+ <aside id="stats" class="panel" hidden>
+   <div class="line"><h2>播放信息</h2><button class="small" id="dismissInfo" title="关闭" data-icon="close"></button></div>
+   <div class="signal"><i></i><span id="statSource"></span></div>
+   <dl id="details"></dl>
+   <p>此处显示浏览器接受的解码请求。具体显卡和实际解码器请查看浏览器媒体诊断。</p>
+ </aside>
+ <aside id="quality" class="panel" aria-label="画质与播放方式" hidden>
+  <div id="sourceMode"></div>
+  <div class="qualityTitle">视频质量</div>
+  <div id="sources" role="group" aria-label="实际片源"></div>
+ </aside>
+ <aside id="options" class="panel" hidden>
+  <div class="line"><h2>播放设置</h2><button class="small" id="dismissOptions" title="关闭" data-icon="close"></button></div>
+  <label>音轨<select id="audio"></select></label>
+  <label>字幕<select id="subs"></select></label>
+  <button id="loadSub">从电脑载入字幕 <span>SRT / ASS / VTT</span></button>
+  <label>播放速度<select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label>
+  <p id="soundHint"></p>
+ </aside>
+ <footer class="hud" id="controls" hidden>
+  <div id="scrub"><input type="range" min="0" max="100" step="0.001" value="0" id="timeline" aria-label="播放进度"><div id="stamp" hidden></div></div>
+  <div class="row">
+   <button id="play" title="播放 / 暂停（空格）" aria-label="播放或暂停" data-icon="play"></button>
+   <button id="rew" title="后退 10 秒（←）" aria-label="后退 10 秒" data-icon="rew"></button>
+   <button id="fwd" title="前进 10 秒（→）" aria-label="前进 10 秒" data-icon="fwd"></button>
+   <div id="times"><span id="elapsed">00:00</span><span class="sep">/</span><span id="duration">00:00</span></div>
+   <div class="filler"></div>
+   <button id="speedBtn" class="word" title="倍速" aria-label="倍速">倍速</button>
+   <button id="qualityBtn" class="word" type="button" aria-label="视频质量" aria-controls="quality" aria-expanded="false" hidden>原画</button>
+   <button id="captionBtn" title="字幕" aria-label="字幕" data-icon="cc"></button>
+   <button id="settings" title="音轨、字幕与倍速" aria-label="播放设置" data-icon="slider"></button>
+   <button id="mute" title="静音（M）" aria-label="切换静音" data-icon="vol"></button>
+   <input type="range" id="volume" min="0" max="1" step="0.01" value="0.78" aria-label="音量">
+   <button id="full" title="全屏（F）" aria-label="切换全屏" data-icon="expand"></button>
+  </div>
+ </footer>
+</div>
+<input type="file" id="videoFile" accept=".mkv,.mp4,.m4v,.webm,.mov,video/*" hidden>
+<input type="file" id="subFile" accept=".srt,.ass,.ssa,.vtt" hidden>
+<script src="player.js" type="module"></script>
+</body></html>
